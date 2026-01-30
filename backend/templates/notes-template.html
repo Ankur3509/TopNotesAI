@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2d3436;
+            --accent: #0984e3;
+            --highlight: rgba(255, 235, 59, 0.4);
+            --margin-bg: #f5f6fa;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--primary);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+        }
+        .cheat-sheet {
+            background-color: var(--highlight);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 2px dashed #f1c40f;
+        }
+        .cheat-sheet h2 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            color: #d35400;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 30px;
+        }
+        .margin-notes {
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            color: #636e72;
+            padding: 10px;
+            border-right: 1px solid #dfe6e9;
+        }
+        .main-content {
+            padding-left: 10px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section-heading {
+            font-size: 1.4rem;
+            color: var(--accent);
+            border-bottom: 1px solid #dfe6e9;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+        .node-text { margin: 10px 0; }
+        .emphasis-underline { text-decoration: underline; text-decoration-color: var(--accent); }
+        .emphasis-circle { border: 2px solid var(--accent); border-radius: 50%; padding: 2px 5px; }
+        .emphasis-bold { font-weight: bold; }
+        
+        .formula {
+            display: block;
+            background: #f8f9fa;
+            padding: 10px;
+            border-left: 4px solid var(--accent);
+            font-family: monospace;
+            margin: 15px 0;
+        }
+        .callout {
+            background: #ebf5ff;
+            padding: 15px;
+            border-radius: 5px;
+            font-style: italic;
+        }
+        .diagram {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .diagram svg {
+            max-width: 100%;
+            height: auto;
+        }
+        @media print {
+            .page-break { page-break-after: always; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>{{metadata.videoTitle}}</h1>
+        <p>{{metadata.channel}} • {{metadata.generatedAt}}</p>
+    </div>
+
+    <div class="cheat-sheet">
+        <h2>🚀 High-Yield Cheat Sheet</h2>
+        <p><strong>Golden Rule:</strong> {{cheatSheet.goldenRule}}</p>
+        <p><strong>Key Formulas:</strong></p>
+        <ul>
+            {{#each cheatSheet.keyFormulas}}
+            <li>{{this}}</li>
+            {{/each}}
+        </ul>
+    </div>
+
+    {{#each sections}}
+    <div class="section">
+        <div class="container">
+            <div class="margin-notes">
+                {{#each marginNotes}}
+                <p>💡 {{this}}</p>
+                {{/each}}
+            </div>
+            <div class="main-content">
+                <h3 class="section-heading">{{heading}}</h3>
+                {{#each content}}
+                    {{#if (eq type "formula")}}
+                        <div class="formula">{{text}}</div>
+                    {{else if (eq type "callout")}}
+                        <div class="callout">{{text}}</div>
+                    {{else}}
+                        <p class="node-text emphasis-{{emphasis}}">{{text}}</p>
+                    {{/if}}
+                {{/each}}
+
+                {{#if diagram}}
+                    <div class="diagram">
+                        {{{diagram.svgContent}}}
+                    </div>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+    {{/each}}
+</body>
+</html>
